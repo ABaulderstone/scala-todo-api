@@ -63,7 +63,7 @@ object ProblemDetail {
     }
 
   
-    private def fromJsError(errors: Seq[(JsPath, Seq[JsonValidationError])], request: RequestHeader): ProblemDetail = {
+     def fromJsError(errors: collection.Seq[(JsPath, collection.Seq[JsonValidationError])], request: RequestHeader): ProblemDetail = {
         val fieldErrors = for {
             (path, validationErrors) <- errors.toSeq 
             ve                       <- validationErrors

@@ -4,6 +4,7 @@ enum ErrorKind {
     case NotFound, Conflict, Invalid, Unauthorized, Forbidden
 }
 
+// store as {field: "", message: ""} here - reshape to {"field": ["message 1", "message 2"]} when building JSON
 final case class FieldError(field: String, message: String)
 
 trait AppError {
