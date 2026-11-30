@@ -96,6 +96,7 @@ object ProblemDetail {
         case ErrorKind.Conflict     => Status.CONFLICT
         case ErrorKind.Invalid      => Status.BAD_REQUEST
         case ErrorKind.Unauthorized => Status.UNAUTHORIZED
+        case ErrorKind.Forbidden    => Status.FORBIDDEN
     }
 
     private def reasonPhrase(status: Int): String = status match {
