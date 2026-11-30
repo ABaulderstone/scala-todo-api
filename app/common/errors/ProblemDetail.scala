@@ -62,16 +62,18 @@ object ProblemDetail {
         else base.withExtension("errors", fieldErrorsJson(error.fieldErrors))
     }
 
-    // from seq of field error to useful json e.g [{field: "field", message: "error one"}, {field: "field", message: "error two"}] -> {"field": ["error one", "error two"]}
-    private def fieldErrorsJson(fieldErrors: Seq[FieldError]): JsValue = Json.toJson(SortedMap.from(fieldErrors.groupMap(_.field)(_.message)))
-
+  
     private def fromJsError(errors: Seq[(JsPath, Seq[JsonValidationError])], request: RequestHeader): ProblemDetail = {
         val fieldErrors = for {
-            (path, validationErrors) <- errors.toSeqm 
+            (path, validationErrors) <- errors.toSeq 
             ve                       <- validationErrors
         } yield FieldError(fieldName(path), humanize(ve))
         fromAppError(CommonError.Invalid(fieldErrors.sortBy(_.field)), request)
     }
+
+      // from seq of field error to useful json e.g [{field: "field", message: "error one"}, {field: "field", message: "error two"}] -> {"field": ["error one", "error two"]}
+    private def fieldErrorsJson(fieldErrors: Seq[FieldError]): JsValue = Json.toJson(SortedMap.from(fieldErrors.groupMap(_.field)(_.message)))
+
 
     private def fieldName(path: JsPath): String = path.toString.stripPrefix("/").replace("/", ".") match {
         case "" => "body"
