@@ -1,7 +1,7 @@
 package common.security
 
 import play.api.mvc.{Cookie, DiscardingCookie}
-import javax.inject.Inject
+import javax.inject.{Inject, Singleton}
 
 
 @Singleton 
