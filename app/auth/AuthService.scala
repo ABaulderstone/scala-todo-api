@@ -3,7 +3,6 @@ package auth
 import javax.inject.{Singleton, Inject}
 import users.UserRepository
 import scala.concurrent.ExecutionContext
-import users.Credentials
 import scala.concurrent.Future
 import users.LoginResult
 import users.UserError

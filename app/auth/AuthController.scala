@@ -7,7 +7,7 @@ import play.api.mvc.*
 
 import javax.inject.{Inject, Singleton}
 import users.UserResponse
-import users.Credentials
+
 
 
 
@@ -33,11 +33,11 @@ class AuthController @Inject() (
         }
   }
 
-  def logout: Action[AnyContent] = Action { _ => 
-        NoContent.discardingCookies(authCookies.discard)
-    }
+  def logout: Action[AnyContent] = Action { _ =>
+    NoContent.discardingCookies(authCookies.discard)
+  }
 
- def me: Action[AnyContent] = authenticated.async { implicit request => 
+  def me: Action[AnyContent] = authenticated.async { implicit request =>
     authService.currentUser(request.userId).map {
         case Some(user) => Ok(Json.toJson(UserResponse.from(user)))
         // valid token - user deleted 
