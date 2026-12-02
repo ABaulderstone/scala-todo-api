@@ -68,11 +68,29 @@ class CategoryIT extends IntegrationSpec {
       create(browser, "WORK").`then`().statusCode(409).body("type", endsWith("/category-name-taken"))
     }
 
+
     "hide other users' categories" in {
       val id = create(signedIn("alice@example.com"), "Private").`then`().extract().jsonPath().getLong("id")
       val bob = signedIn("bob@example.com")
       bob.req().get(s"/api/categories/$id").`then`().statusCode(404)
       bob.req().delete(s"/api/categories/$id").`then`().statusCode(404)
+    }
+
+    "scope delete to ownership" in {
+        val alice = signedIn("alice@example.com")
+        val bob = signedIn("bob@example.com")
+        val id = create(alice, "Stuff").`then`().extract().jsonPath().getLong("id")
+        bob.req().delete(s"/api/categories/$id").`then`().statusCode(404)
+        alice.req().get(s"/api/categories/$id").`then`().statusCode(200).body("name", equalTo("Stuff"))
+    }
+
+    "only apply unique constraint per user" in {
+        val alice = signedIn("alice@example.com")
+        val bob = signedIn("bob@example.com")
+        create(alice, "Work").`then`().statusCode(201)
+        create(bob, "Work").`then`().statusCode(201)
+        create(alice, "Work").`then`().statusCode(409)
+        
     }
 
     "validate the body" in {
