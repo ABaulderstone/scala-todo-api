@@ -55,9 +55,9 @@ class SlickCategoryRepository @Inject()(dbConfigProvider: DatabaseConfigProvider
 
     override def rename(userId: Long, id: Long, name: String): Future[Either[AppError, Category]] = {
         val action = for {
-        updated <- owned(userId).filter(_.id === id).map(_.name).update(name)
-        row     <- if (updated == 0) DBIO.successful(None) else owned(userId).filter(_.id === id).result.headOption
-        } yield row.toRight(CommonError.NotFound("Category", id))
+        updated <- owned(userId).filter(_.id === id).map(_.name).update(name) // UPDATE caetgories SET name = ? WHERE user_id = ? AND id = ? 
+        row     <- if (updated == 0) DBIO.successful(None) else owned(userId).filter(_.id === id).result.headOption // if the above touched a row, read it back to me
+        } yield row.toRight(CommonError.NotFound("Category", id)) // if it's not a right then it's a left with the not found error
 
         db.run(action.transactionally)
         .recover { case PostgresErrors.UniqueViolation(_) => Left(CategoryError.DuplicateName(name)) }

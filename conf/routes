@@ -2,3 +2,4 @@ GET     /health             common.http.HealthController.health()
 GET     /api/csrf           common.security.CsrfController.token()
 
 ->      /api/auth           api.auth.Routes
+->      /api/categories     api.categories.Routes
