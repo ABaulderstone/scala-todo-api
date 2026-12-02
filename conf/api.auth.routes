@@ -1,0 +1,4 @@
+POST    /register           auth.AuthController.register()
+POST    /login              auth.AuthController.login()
+POST    /logout             auth.AuthController.logout()
+GET     /me                 auth.AuthController.me()

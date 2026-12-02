@@ -1,1 +1,2 @@
 GET     /health             common.http.HealthController.health()
+->      /api/auth           api.auth.Routes
