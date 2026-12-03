@@ -38,7 +38,7 @@ abstract class IntegrationSpec extends PlaySpec with GuiceOneServerPerSuite with
     Using.resource(
       DriverManager.getConnection(Postgres.container.getJdbcUrl, Postgres.container.getUsername, Postgres.container.getPassword)
     ) { conn =>
-      conn.createStatement().execute("TRUNCATE users RESTART IDENTITY CASCADE") // add categories, todos once their evolutions exist
+      conn.createStatement().execute("TRUNCATE users RESTART IDENTITY CASCADE") //categories and todos are delete on cascade so no need to do anything further
     }
   }
 
