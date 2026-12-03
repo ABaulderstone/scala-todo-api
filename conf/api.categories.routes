@@ -1,0 +1,5 @@
+GET     /                   categories.CategoryController.list()
+POST    /                   categories.CategoryController.create()
+GET     /:id                categories.CategoryController.get(id: Long)
+PUT     /:id                categories.CategoryController.update(id: Long)
+DELETE  /:id                categories.CategoryController.delete(id: Long)

@@ -7,6 +7,8 @@ import javax.inject.Singleton
 
 import common.security.AuthConfig
 import users.{UserRepository, SlickUserRepository}
+import categories.CategoryRepository
+import categories.SlickCategoryRepository
 
 class Module extends AbstractModule {
   override def configure(): Unit = {
@@ -15,6 +17,7 @@ class Module extends AbstractModule {
 
     // manually binding interfaces and impelementations, Spring does this automatically with @Repository Beans
     bind(classOf[UserRepository]).to(classOf[SlickUserRepository])
+    bind(classOf[CategoryRepository]).to(classOf[SlickCategoryRepository])
   }
 
 
